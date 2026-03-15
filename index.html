@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Blog</title>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+    <header>
+        <h1>My Blog</h1>
+    </header>
+    <main id="posts">
+        <p>Loading posts...</p>
+    </main>
+    <footer>
+        <p>© 2026 My Blog</p>
+    </footer>
+
+    <script>
+        async function loadPosts() {
+            const postsContainer = document.getElementById('posts');
+            postsContainer.innerHTML = '';
+
+            // Use fetch to get the list of posts from _posts folder
+            const postFiles = ['2026-03-15-my-first-post.md']; // Start with your first post
+
+            for (const file of postFiles) {
+                const res = await fetch(`_posts/${file}`);
+                const md = await res.text();
+
+                const html = md
+                    .replace(/^# (.*$)/gim, '<h1>$1</h1>')
+                    .replace(/^## (.*$)/gim, '<h2>$1</h2>')
+                    .replace(/^### (.*$)/gim, '<h3>$1</h3>')
+                    .replace(/\*\*(.*)\*\*/gim, '<strong>$1</strong>')
+                    .replace(/\*(.*)\*/gim, '<em>$1</em>')
+                    .replace(/\n/g, '<br>');
+
+                const postDiv = document.createElement('div');
+                postDiv.className = 'post';
+                postDiv.innerHTML = html;
+                postsContainer.appendChild(postDiv);
+            }
+        }
+
+        loadPosts();
+    </script>
+</body>
+</html>
